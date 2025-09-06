@@ -1,4 +1,4 @@
-import { demoAgent } from './mastra/agent';
+import { mastra } from './mastra/index';
 import * as dotenv from 'dotenv';
 
 // Load environment variables
@@ -7,6 +7,8 @@ dotenv.config();
 async function testAgent() {
   try {
     console.log('Testing Demo Agent...\n');
+    
+    const demoAgent = mastra.getAgent('demoAgent');
     
     // Test 1: Weather query
     console.log('Test 1: Weather Query');
