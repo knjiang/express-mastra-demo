@@ -12,6 +12,7 @@
   "dependencies": {
     "@ai-sdk/openai": "^2.0.24",
     "@mastra/braintrust": "^0.1.0",
+    "braintrust": "^0.3.6",
     "@mastra/core": "^0.16.0",
     "@mastra/libsql": "^0.14.0",
     "@mastra/memory": "^0.14.4",

@@ -20,7 +20,7 @@ export const demoAgent = new Agent({
   instructions: async ({runtimeContext}) => {
     return runtimeContext?.get("instructions") as string ?? defaultInstructions;
   },
-  model: openai('gpt-4o-mini'),
+  model: openai('gpt-4o-mini'), 
   tools: { weatherTool, calculatorTool },
   memory: new Memory({
     storage: new LibSQLStore({
