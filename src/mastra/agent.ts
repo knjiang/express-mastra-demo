@@ -4,6 +4,7 @@ import { Memory } from '@mastra/memory';
 import { LibSQLStore } from '@mastra/libsql';
 import { weatherTool } from './tools/weather-tool';
 import { calculatorTool } from './tools/calculator-tool';
+import { wrapMastraAgent } from 'braintrust';
 
 
 export type DemoAgentRuntimeContext = {
@@ -15,7 +16,7 @@ const defaultInstructions = `
   Always be accurate and provide helpful responses.
 `;
 
-export const demoAgent = new Agent({
+export const demoAgent = wrapMastraAgent(new Agent({
   name: 'Demo Assistant',
   instructions: async ({runtimeContext}) => {
     return runtimeContext?.get("instructions") as string ?? defaultInstructions;
@@ -27,4 +28,4 @@ export const demoAgent = new Agent({
       url: 'file:../mastra.db', // path is relative to the .mastra/output directory
     }),
   }),
-});
+}));
